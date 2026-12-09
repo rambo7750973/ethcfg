@@ -3,8 +3,13 @@ package com.ethcfg.app.diag
 import com.ethcfg.app.channel.ChannelState
 import com.ethcfg.app.channel.ChannelStatus
 import com.ethcfg.app.channel.PersistenceLevel
+import com.ethcfg.app.domain.ApplyOutcome
+import com.ethcfg.app.domain.ApplyStatus
+import com.ethcfg.app.domain.ChannelAttempt
 import com.ethcfg.app.domain.ConfigSource
+import com.ethcfg.app.domain.FailureKind
 import com.ethcfg.app.domain.InterfaceSnapshot
+import com.ethcfg.app.domain.IpPlan
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -102,5 +107,33 @@ class DiagnosticsTest {
 
         assertTrue(report.contains("## 附加"))
         assertTrue(report.contains("首选通道：auto"))
+    }
+
+    @Test
+    fun reportIncludesTheLatestFailedApplyAndChannelDetails() {
+        val outcome = ApplyOutcome(
+            status = ApplyStatus.FAILED,
+            plan = IpPlan(),
+            failure = FailureKind.PERMISSION_DENIED,
+            attempts = listOf(
+                ChannelAttempt(
+                    channelId = "ip-command",
+                    channelLabel = "ip 命令（Shizuku）",
+                    failure = FailureKind.PERMISSION_DENIED,
+                    detail = "ip addr add -> Operation not permitted",
+                ),
+            ),
+        )
+
+        val report = Diagnostics.build(
+            device,
+            listOf(snapshot),
+            listOf(status),
+            recentApplyOutcome = outcome,
+        )
+
+        assertTrue(report.contains("## 最近一次配置结果"))
+        assertTrue(report.contains("PERMISSION_DENIED"))
+        assertTrue(report.contains("Operation not permitted"))
     }
 }

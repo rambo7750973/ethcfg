@@ -449,6 +449,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                     "首选通道：${_state.value.preferredChannelId ?: "自动"}",
                     "已保存档案数：${_state.value.profiles.size}",
                 ),
+                recentApplyOutcome = _state.value.outcome,
             )
             _state.value = _state.value.copy(
                 diagnostics = report,

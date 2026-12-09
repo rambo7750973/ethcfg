@@ -47,6 +47,8 @@
 6. 如果本机有系统以太网设置页，「通道」页可直接跳转，那条路最稳；
 7. 需要还原时点「恢复 DHCP」。
 
+手机网线直接连接电脑时，电脑端也要单独设静态 IPv4，且与手机端地址不同、位于同一子网。例如手机 `192.168.10.2/24`、电脑 `192.168.10.1/24`；只测试本地连接时通常可不填网关和 DNS。本应用只设置手机端 IP。
+
 建议同时阅读 [真机验证清单](docs/real-device-checklist.md)，把本机实际可用的通道记录下来。
 
 ## 工程结构
@@ -102,6 +104,7 @@ gradle :app:assembleDebug
 
 - `cmd ethernet` 是否可用取决于固件是否保留 `EthernetShellCommand`。
 - Shizuku 以 shell（UID 2000）身份运行，没有 `CAP_NET_ADMIN`，`ip addr add` 在多数机型上会被拒绝；即使成功，DHCP 客户端也可能覆盖配置。
+- Shizuku 不是 root，不能授予应用 ROM 未提供的网络管理权限；因此无法保证所有 Android 手机都能由应用直接设置静态 IP。被拒绝时请尝试手机自带的以太网设置页。
 - Android 10+ 的非 SDK 接口限制通常会拦截隐藏 `EthernetManager` 调用。
 - 因此：**系统设置 > `cmd ethernet` > 隐藏接口 > `ip` 命令**，界面会如实显示每条通道的真实状态与配置持久性。
 

@@ -145,6 +145,12 @@ private fun OverviewTab(state: UiState, viewModel: AppViewModel) {
                 onRefresh = viewModel::refresh,
             )
         }
+        item {
+            Text(
+                "手机直连电脑时，两端要设为同网段、不同 IP（例如手机 192.168.10.2/24，电脑 192.168.10.1/24）。本应用只配置手机端；本地直连测试通常不需要网关和 DNS。",
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
         state.selectedSnapshot?.let { snapshot ->
             item { SnapshotCard(snapshot) }
         }
@@ -202,7 +208,13 @@ private fun OverviewTab(state: UiState, viewModel: AppViewModel) {
             }
         }
         state.outcome?.let { outcome ->
-            item { OutcomeCard(outcome, state.channelStatuses) }
+            item {
+                OutcomeCard(
+                    outcome = outcome,
+                    statuses = state.channelStatuses,
+                    onOpenSystemSettings = { viewModel.openSystemSettings() },
+                )
+            }
         }
     }
 }
@@ -289,7 +301,11 @@ private fun IssueList(state: UiState) {
 }
 
 @Composable
-private fun OutcomeCard(outcome: ApplyOutcome, statuses: List<ChannelStatus>) {
+private fun OutcomeCard(
+    outcome: ApplyOutcome,
+    statuses: List<ChannelStatus>,
+    onOpenSystemSettings: () -> Unit,
+) {
     val persistence = statuses.firstOrNull { it.id == outcome.channelId }?.persistence
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -304,6 +320,11 @@ private fun OutcomeCard(outcome: ApplyOutcome, statuses: List<ChannelStatus>) {
                 Text("读回地址：${observed.ipv4 ?: "无"}/${observed.prefixLength}")
             }
             outcome.failure?.let { failure -> Text("失败原因：${failure.advice}") }
+            if (outcome.failure == FailureKind.PERMISSION_DENIED) {
+                OutlinedButton(onClick = onOpenSystemSettings) {
+                    Text("尝试系统以太网设置")
+                }
+            }
             outcome.rollbackNote?.let { note -> Text("回滚：$note") }
             if (outcome.attempts.isNotEmpty()) {
                 HorizontalDivider()
@@ -822,6 +843,7 @@ private fun PreviewOutcomeCard() {
                     persistence = PersistenceLevel.UNTIL_SYSTEM_REFRESH,
                 ),
             ),
+            onOpenSystemSettings = {},
         )
     }
 }

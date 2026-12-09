@@ -55,7 +55,7 @@ enum class FailureKind {
             COMMAND_UNSUPPORTED_SYNTAX ->
                 "当前固件的命令语法与预期不同。请导出诊断报告以便适配。"
             PERMISSION_DENIED ->
-                "系统拒绝了这次操作。请确认 Shizuku 服务仍在运行，或改用系统设置。"
+                "手机系统拒绝了网卡配置。Shizuku 不是 root，不能绕过系统权限；请尝试系统以太网设置。若系统没有静态 IP 选项，本机 ROM 不允许应用直接修改。"
             INVALID_INPUT ->
                 "请检查地址、前缀、网关和 DNS 的格式后重新提交。"
             NOT_EFFECTIVE ->

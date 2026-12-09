@@ -26,8 +26,9 @@ class FailureKindTest {
     }
 
     @Test
-    fun permissionAdviceMentionsRetryableAction() {
-        assertTrue(FailureKind.PERMISSION_DENIED.advice.contains("Shizuku"))
+    fun permissionAdviceExplainsSystemRestrictionAndFallback() {
+        assertTrue(FailureKind.PERMISSION_DENIED.advice.contains("Shizuku 不是 root"))
+        assertTrue(FailureKind.PERMISSION_DENIED.advice.contains("系统以太网设置"))
         assertTrue(FailureKind.NOT_INSTALLED.advice.contains("Shizuku"))
         assertTrue(FailureKind.SERVICE_NOT_RUNNING.advice.contains("服务"))
         assertTrue(FailureKind.NOT_GRANTED.advice.contains("允许"))

@@ -1,6 +1,7 @@
 package com.ethcfg.app.diag
 
 import com.ethcfg.app.channel.ChannelStatus
+import com.ethcfg.app.domain.ApplyOutcome
 import com.ethcfg.app.domain.ConfigSource
 import com.ethcfg.app.domain.InterfaceSnapshot
 
@@ -28,6 +29,7 @@ object Diagnostics {
         snapshots: List<InterfaceSnapshot>,
         statuses: List<ChannelStatus>,
         extraLines: List<String> = emptyList(),
+        recentApplyOutcome: ApplyOutcome? = null,
     ): String {
         val builder = StringBuilder()
         builder.appendLine("# 有线网卡诊断报告")
@@ -61,6 +63,24 @@ object Diagnostics {
             }
         }
         builder.appendLine()
+
+        recentApplyOutcome?.let { outcome ->
+            builder.appendLine("## 最近一次配置结果")
+            builder.appendLine("- 状态：${outcome.status}")
+            outcome.failure?.let { builder.appendLine("- 失败类型：$it") }
+            outcome.channelLabel?.let { builder.appendLine("- 最终通道：$it") }
+            outcome.observed?.let {
+                builder.appendLine("- 读回地址：${it.ipv4 ?: "无"}/${it.prefixLength}")
+            }
+            for (attempt in outcome.attempts) {
+                builder.appendLine(
+                    "- 尝试 ${attempt.channelId}：${attempt.failure ?: "命令成功"}" +
+                        (attempt.detail?.let { "；$it" } ?: ""),
+                )
+            }
+            outcome.rollbackNote?.let { builder.appendLine("- 回滚：$it") }
+            builder.appendLine()
+        }
 
         if (extraLines.isNotEmpty()) {
             builder.appendLine("## 附加")
