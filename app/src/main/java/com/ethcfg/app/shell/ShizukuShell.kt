@@ -168,7 +168,7 @@ class ShizukuShell(private val context: Context) : ShellExecutor {
 
     companion object {
         const val REQUEST_CODE = 4001
-        const val SHIZUKU_PACKAGE = "moe.shizuku.manager"
+        const val SHIZUKU_PACKAGE = "moe.shizuku.privileged.api"
         private const val CONNECT_TIMEOUT_MS = 8_000L
     }
 }
