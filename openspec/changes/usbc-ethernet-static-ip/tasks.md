@@ -5,7 +5,7 @@
 - [x] 1.1 创建 Gradle Kotlin DSL 工程（`settings.gradle.kts`、根 `build.gradle.kts`、`app/build.gradle.kts`、Version Catalog），applicationId 设为 `com.ethcfg.app`，`minSdk 29`、`targetSdk 34`；验证：`./gradlew -q projects` 能列出 `:app`。
 - [x] 1.2 配置 Compose、Coroutines、DataStore 与 Shizuku 依赖（`dev.rikka.shizuku:api`、`:provider`），并通过 `provider` 声明 Shizuku 权限；验证：`./gradlew :app:dependencies --configuration debugRuntimeClasspath` 中能看到上述依赖且无版本冲突。
 - [x] 1.3 在 `AndroidManifest.xml` 中只声明 `INTERNET`、`ACCESS_NETWORK_STATE`、`QUERY_ALL_PACKAGES`，不声明任何危险权限；验证：`./gradlew :app:processDebugManifest` 通过，且合并后的 manifest 中不存在 `WRITE_SETTINGS`/`CHANGE_NETWORK_STATE` 之外的意外权限。
-- [ ] 1.4 添加 GitHub Actions 工作流，在 push/PR 时执行 `assembleDebug` + `testDebugUnitTest` 并上传 APK 产物；验证：工作流在默认分支的首次运行中产出 `app-debug.apk` 构件。
+- [x] 1.4 添加 GitHub Actions 工作流，在 push/PR 时执行 `assembleDebug` + `testDebugUnitTest` 并上传 APK 产物；验证：工作流在默认分支的首次运行中产出 `app-debug.apk` 构件。
 - [x] 1.5 建立包结构 `ui/ domain/ channel/ shell/ data/ diag/`，每个包放一个占位 `package-info` 或首个空实现文件；验证：`./gradlew :app:assembleDebug` 成功。
 
 ## 2. 网卡发现与状态快照（ethernet-interface）
@@ -48,7 +48,7 @@
 - [x] 6.1 实现诊断报告生成：设备与系统标识、接口快照、路由与 DNS、各通道探测结果与失败原因；验证：测试断言报告包含全部必需小节，且不含任何凭据字段。
 - [x] 6.2 实现诊断页的复制与分享；验证：复制按钮直接把当前报告写入剪贴板，分享走系统 `ACTION_SEND`；真机手动验收见 `docs/real-device-checklist.md`。
 - [x] 6.3 编写 `docs/real-device-checklist.md`：列出在真机上需要记录的探测项（`cmd ethernet help` 输出、`dumpsys ethernet`、`ip addr`、系统设置入口是否存在）与判定标准；验证：清单中每一项都有「记录什么 / 如何判定可用」两列。
-- [ ] 6.4 用 `openspec validate "usbc-ethernet-static-ip" --strict` 与 CI 的 `testDebugUnitTest` 确认全部规格场景都有对应实现或测试；验证：两条命令均通过。
+- [x] 6.4 用 `openspec validate "usbc-ethernet-static-ip" --strict` 与 CI 的 `testDebugUnitTest` 确认全部规格场景都有对应实现或测试；验证：两条命令均通过。
 
 ## Workflow follow-up
 
