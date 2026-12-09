@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">有线网卡配置</string>
+    <string name="tab_overview">网卡</string>
+    <string name="tab_profiles">档案</string>
+    <string name="tab_channels">通道</string>
+    <string name="tab_diagnostics">诊断</string>
+</resources>
